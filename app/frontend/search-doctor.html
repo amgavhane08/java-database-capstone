@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Doctor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h2 { color: #176b87; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px 20px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Search Doctors</h2>
+        <input type="text" id="doctorName"
+               placeholder="Enter doctor name">
+        <button onclick="searchDoctor()">Search</button>
+        <p id="result">Enter a doctor name to search.</p>
+    </div>
+
+    <script>
+        function searchDoctor() {
+            const name = document.getElementById("doctorName").value.trim();
+            document.getElementById("result").textContent =
+                name ? "Demo search only. No doctor database is connected."
+                     : "Please enter a doctor name.";
+        }
+    </script>
+</body>
+</html>
