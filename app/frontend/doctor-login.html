@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px #0002;
+        }
+        h1, h2, p { text-align: center; }
+        h1 { color: #176b87; }
+        label { display: block; margin-top: 18px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Smart Clinic</h1>
+        <h2>Doctor Portal Login</h2>
+        <p>Welcome, Doctor</p>
+        <form onsubmit="event.preventDefault(); alert('Demo page only. Authentication is not connected.');">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter doctor email" required>
+            <label>Password</label>
+            <input type="password" placeholder="Enter password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>
