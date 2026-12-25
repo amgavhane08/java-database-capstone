@@ -1,0 +1,29 @@
+name: Compile Java Backend
+
+on:
+  push:
+    paths:
+      - 'app/**'
+      - '.github/workflows/compile-backend.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/compile-backend.yml'
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compile backend
+        working-directory: app
+        run: mvn -B -DskipTests clean compile
