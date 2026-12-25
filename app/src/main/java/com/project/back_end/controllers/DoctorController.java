@@ -1,32 +1,53 @@
 package com.project.back_end.controllers;
 
 import com.project.back_end.models.Doctor;
+import com.project.back_end.services.DoctorService;
+import com.project.back_end.services.TokenService;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import java.util.ArrayList;
+
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/doctors")
 public class DoctorController {
 
-    private final List<Doctor> doctors = new ArrayList<>();
+    private final DoctorService doctorService;
+    private final TokenService tokenService;
 
-    @GetMapping
-    public List<Doctor> getAllDoctors() {
-        return doctors;
+    public DoctorController(DoctorService doctorService, TokenService tokenService) {
+        this.doctorService = doctorService;
+        this.tokenService = tokenService;
     }
 
-    @PostMapping
-    public Doctor addDoctor(@RequestBody Doctor doctor) {
-        doctors.add(doctor);
-        return doctor;
-    }
+    @GetMapping("/availability")
+    public ResponseEntity<?> getAvailability(
+            @RequestHeader("Authorization") String token,
+            @RequestParam Integer doctorId,
+            @RequestParam String date) {
 
-    @GetMapping("/{id}")
-    public Doctor getDoctorById(@PathVariable int id) {
-        return doctors.stream()
-                .filter(doctor -> doctor.getDoctorId() == id)
-                .findFirst()
-                .orElse(null);
+        try {
+            if (token == null || !tokenService.validateToken(token)) {
+                return ResponseEntity.status(401)
+                        .body(Map.of("message", "Invalid or missing token"));
+            }
+
+            LocalDate selectedDate = LocalDate.parse(date);
+            List<String> availableSlots =
+                    doctorService.getAvailableSlots(doctorId, selectedDate);
+
+            return ResponseEntity.ok(Map.of(
+                    "doctorId", doctorId,
+                    "date", selectedDate.toString(),
+                    "availableSlots", availableSlots
+            ));
+
+        } catch (Exception e) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", "Unable to retrieve availability"));
+        }
     }
 }
