@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Doctor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h2 { color: #176b87; text-align: center; }
+        label { display: block; margin-top: 15px; }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Doctor</h2>
+        <form onsubmit="event.preventDefault(); alert('Demo only. Doctor data has not been saved.');">
+            <label>Doctor Name</label>
+            <input type="text" placeholder="Enter doctor name" required>
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+
+            <label>Speciality</label>
+            <select required>
+                <option value="">Select speciality</option>
+                <option>Cardiology</option>
+                <option>Dermatology</option>
+                <option>General Medicine</option>
+                <option>Pediatrics</option>
+                <option>Orthopedics</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number" required>
+
+            <button type="submit">Add Doctor</button>
+        </form>
+    </div>
+</body>
+</html>
