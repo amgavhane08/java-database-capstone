@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f6fa;
+        }
+        header {
+            background: #176b87;
+            color: white;
+            padding: 20px;
+        }
+        main {
+            padding: 30px;
+        }
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            width: 180px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0002;
+        }
+        .card h3 { color: #176b87; }
+        a {
+            color: #176b87;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smart Clinic - Admin Dashboard</h1>
+        <p>Welcome, Administrator</p>
+    </header>
+    <main>
+        <h2>Dashboard Overview</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Doctors</h3>
+                <p>Manage doctors</p>
+                <a href="add-doctor.html">Add Doctor</a>
+            </div>
+            <div class="card">
+                <h3>Patients</h3>
+                <p>Patient management</p>
+            </div>
+            <div class="card">
+                <h3>Appointments</h3>
+                <p>Manage appointments</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
