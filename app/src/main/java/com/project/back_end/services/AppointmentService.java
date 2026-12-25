@@ -1,45 +1,39 @@
 package com.project.back_end.services;
 
 import com.project.back_end.models.Appointment;
+import com.project.back_end.repositories.AppointmentRepository;
+
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class AppointmentService {
 
-    private final List<Appointment> appointments = new ArrayList<>();
+    private final AppointmentRepository appointmentRepository;
 
-    public List<Appointment> getAllAppointments() {
-        return appointments;
+    public AppointmentService(AppointmentRepository appointmentRepository) {
+        this.appointmentRepository = appointmentRepository;
     }
 
-    public Appointment addAppointment(Appointment appointment) {
-        appointments.add(appointment);
-        return appointment;
-    }
-
-    public List<Appointment> getAppointmentsByPatientId(int patientId) {
-        List<Appointment> result = new ArrayList<>();
-
-        for (Appointment appointment : appointments) {
-            if (appointment.getPatientId() == patientId) {
-                result.add(appointment);
-            }
+    public Appointment bookAppointment(Appointment appointment) {
+        if (appointment == null || appointment.getAppointmentTime() == null) {
+            throw new IllegalArgumentException("Appointment details are required");
         }
 
-        return result;
+        return appointmentRepository.save(appointment);
     }
 
-    public List<Appointment> getAppointmentsByDoctorId(int doctorId) {
-        List<Appointment> result = new ArrayList<>();
+    public List<Appointment> getAppointmentsForDoctorOnDate(
+            Integer doctorId, LocalDate date) {
 
-        for (Appointment appointment : appointments) {
-            if (appointment.getDoctorId() == doctorId) {
-                result.add(appointment);
-            }
-        }
+        LocalDateTime start = date.atStartOfDay();
+        LocalDateTime end = date.plusDays(1).atStartOfDay();
 
-        return result;
+        return appointmentRepository
+                .findByDoctor_DoctorIdAndAppointmentTimeGreaterThanEqualAndAppointmentTimeLessThan(
+                        doctorId, start, end);
     }
 }
