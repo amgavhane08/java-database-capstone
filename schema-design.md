@@ -1,72 +1,70 @@
-# Smart Clinic Management System - Database Schema Design
+# Smart Clinic Management System – Database Schema
 
 ## 1. Patient Table
 
-Stores patient information.
-
-| Column | Data Type | Description |
+| Field | Data Type | Constraints |
 |---|---|---|
-| patient_id | INT PRIMARY KEY AUTO_INCREMENT | Unique patient ID |
-| first_name | VARCHAR(50) | Patient first name |
-| last_name | VARCHAR(50) | Patient last name |
-| email | VARCHAR(100) UNIQUE | Patient email |
-| password | VARCHAR(255) | Encrypted password |
-| phone | VARCHAR(15) | Contact number |
+| patient_id | INT | PRIMARY KEY, AUTO_INCREMENT |
+| first_name | VARCHAR(50) | NOT NULL |
+| last_name | VARCHAR(50) | NOT NULL |
+| email | VARCHAR(100) | UNIQUE, NOT NULL |
+| phone | VARCHAR(15) | UNIQUE |
+| password | VARCHAR(255) | NOT NULL |
 
 ## 2. Doctor Table
 
-Stores doctor information.
-
-| Column | Data Type | Description |
+| Field | Data Type | Constraints |
 |---|---|---|
-| doctor_id | INT PRIMARY KEY AUTO_INCREMENT | Unique doctor ID |
-| first_name | VARCHAR(50) | Doctor first name |
-| last_name | VARCHAR(50) | Doctor last name |
-| email | VARCHAR(100) UNIQUE | Doctor email |
-| speciality | VARCHAR(100) | Medical speciality |
-| phone | VARCHAR(15) | Contact number |
+| doctor_id | INT | PRIMARY KEY, AUTO_INCREMENT |
+| first_name | VARCHAR(50) | NOT NULL |
+| last_name | VARCHAR(50) | NOT NULL |
+| email | VARCHAR(100) | UNIQUE, NOT NULL |
+| phone | VARCHAR(15) | |
+| speciality | VARCHAR(100) | NOT NULL |
+| password | VARCHAR(255) | NOT NULL |
 
 ## 3. Appointment Table
 
-Stores appointment details.
-
-| Column | Data Type | Description |
+| Field | Data Type | Constraints |
 |---|---|---|
-| appointment_id | INT PRIMARY KEY AUTO_INCREMENT | Unique appointment ID |
-| patient_id | INT | References Patient table |
-| doctor_id | INT | References Doctor table |
-| appointment_date | DATE | Appointment date |
-| appointment_time | TIME | Appointment time |
-| status | VARCHAR(30) | Appointment status |
+| appointment_id | INT | PRIMARY KEY, AUTO_INCREMENT |
+| patient_id | INT | FOREIGN KEY |
+| doctor_id | INT | FOREIGN KEY |
+| appointment_time | DATETIME | NOT NULL |
+| status | VARCHAR(30) | NOT NULL |
 
 ## 4. Prescription Table
 
-Stores prescription information.
-
-| Column | Data Type | Description |
+| Field | Data Type | Constraints |
 |---|---|---|
-| prescription_id | INT PRIMARY KEY AUTO_INCREMENT | Unique prescription ID |
-| appointment_id | INT | References Appointment table |
-| medication | TEXT | Prescribed medication |
-| instructions | TEXT | Medication instructions |
+| prescription_id | INT | PRIMARY KEY, AUTO_INCREMENT |
+| appointment_id | INT | FOREIGN KEY |
+| patient_id | INT | FOREIGN KEY |
+| doctor_id | INT | FOREIGN KEY |
+| medication | TEXT | NOT NULL |
+| instructions | TEXT | |
 
 ## 5. Admin Table
 
-Stores administrator login information.
-
-| Column | Data Type | Description |
+| Field | Data Type | Constraints |
 |---|---|---|
-| admin_id | INT PRIMARY KEY AUTO_INCREMENT | Unique admin ID |
-| username | VARCHAR(50) UNIQUE | Admin username |
-| password | VARCHAR(255) | Encrypted password |
+| admin_id | INT | PRIMARY KEY, AUTO_INCREMENT |
+| name | VARCHAR(100) | NOT NULL |
+| email | VARCHAR(100) | UNIQUE, NOT NULL |
+| password | VARCHAR(255) | NOT NULL |
 
-## Relationships
+## Foreign Key Relationships
 
-- One patient can book many appointments.
-- One doctor can manage many appointments.
-- One appointment can have a prescription.
-- Admin manages doctors, patients, and appointments.
+- Appointment.patient_id references Patient.patient_id.
+- Appointment.doctor_id references Doctor.doctor_id.
+- Prescription.appointment_id references Appointment.appointment_id.
+- Prescription.patient_id references Patient.patient_id.
+- Prescription.doctor_id references Doctor.doctor_id.
 
-## Database
+## Relationship Summary
 
-MySQL is used as the relational database management system.
+- One Patient can book many Appointments.
+- One Doctor can have many Appointments.
+- One Appointment can have a Prescription.
+- One Patient can have many Prescriptions.
+- One Doctor can create many Prescriptions.
