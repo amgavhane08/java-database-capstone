@@ -1,47 +1,63 @@
 package com.project.back_end.models;
 
 import jakarta.persistence.*;
-import java.util.List;
+import jakarta.validation.constraints.NotNull;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "doctors")
-public class Doctor {
+@Table(name = "appointments")
+public class Appointment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer doctorId;
+    private Integer appointmentId;
 
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String speciality;
-    private String phone;
-    private String password;
+    @ManyToOne
+    @JoinColumn(name = "doctor_id", nullable = false)
+    private Doctor doctor;
 
-    @ElementCollection
-    @CollectionTable(
-        name = "doctor_available_times",
-        joinColumns = @JoinColumn(name = "doctor_id")
-    )
-    @Column(name = "available_time")
-    private List<String> availableTimes;
+    @ManyToOne
+    @JoinColumn(name = "patient_id", nullable = false)
+    private Patient patient;
 
-    public Doctor() {
+    @NotNull
+    @Column(name = "appointment_time", nullable = false)
+    private LocalDateTime appointmentTime;
+
+    private String status;
+
+    public Appointment() {
     }
 
-    public Integer getDoctorId() {
-        return doctorId;
+    public Integer getAppointmentId() {
+        return appointmentId;
     }
 
-    public void setDoctorId(Integer doctorId) {
-        this.doctorId = doctorId;
+    public void setAppointmentId(Integer appointmentId) {
+        this.appointmentId = appointmentId;
     }
 
-    public List<String> getAvailableTimes() {
-        return availableTimes;
+    public Doctor getDoctor() {
+        return doctor;
     }
 
-    public void setAvailableTimes(List<String> availableTimes) {
-        this.availableTimes = availableTimes;
+    public void setDoctor(Doctor doctor) {
+        this.doctor = doctor;
+    }
+
+    public Patient getPatient() {
+        return patient;
+    }
+
+    public void setPatient(Patient patient) {
+        this.patient = patient;
+    }
+
+    public LocalDateTime getAppointmentTime() {
+        return appointmentTime;
+    }
+
+    public void setAppointmentTime(LocalDateTime appointmentTime) {
+        this.appointmentTime = appointmentTime;
     }
 }
