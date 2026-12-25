@@ -1,72 +1,47 @@
 package com.project.back_end.models;
 
+import jakarta.persistence.*;
+import java.util.List;
+
+@Entity
+@Table(name = "doctors")
 public class Doctor {
 
-    private int doctorId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer doctorId;
+
     private String firstName;
     private String lastName;
     private String email;
     private String speciality;
     private String phone;
+    private String password;
+
+    @ElementCollection
+    @CollectionTable(
+        name = "doctor_available_times",
+        joinColumns = @JoinColumn(name = "doctor_id")
+    )
+    @Column(name = "available_time")
+    private List<String> availableTimes;
 
     public Doctor() {
     }
 
-    public Doctor(int doctorId, String firstName, String lastName,
-                  String email, String speciality, String phone) {
-        this.doctorId = doctorId;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.speciality = speciality;
-        this.phone = phone;
-    }
-
-    public int getDoctorId() {
+    public Integer getDoctorId() {
         return doctorId;
     }
 
-    public void setDoctorId(int doctorId) {
+    public void setDoctorId(Integer doctorId) {
         this.doctorId = doctorId;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public List<String> getAvailableTimes() {
+        return availableTimes;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getSpeciality() {
-        return speciality;
-    }
-
-    public void setSpeciality(String speciality) {
-        this.speciality = speciality;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setAvailableTimes(List<String> availableTimes) {
+        this.availableTimes = availableTimes;
     }
 }
